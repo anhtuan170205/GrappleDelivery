@@ -139,13 +139,16 @@ namespace GrappleDelivery.Runtime
             }
 
             var control = IsGrounded() || grappleJoint.enabled ? 1f : airControlMultiplier;
+            var activeMaxSpeed = maxSpeed;
             if (carriedPackage != null)
             {
-                control *= 0.85f;
+                var carryMoveMultiplier = carriedPackage.CarryMoveMultiplier;
+                control *= carryMoveMultiplier;
+                activeMaxSpeed *= carryMoveMultiplier;
             }
 
             body.AddForce(new Vector2(move * moveAcceleration * control, 0f));
-            body.linearVelocity = new Vector2(Mathf.Clamp(body.linearVelocity.x, -maxSpeed, maxSpeed), body.linearVelocity.y);
+            body.linearVelocity = new Vector2(Mathf.Clamp(body.linearVelocity.x, -activeMaxSpeed, activeMaxSpeed), body.linearVelocity.y);
         }
 
         public void ClearCarriedPackage(Package package)
@@ -154,6 +157,11 @@ namespace GrappleDelivery.Runtime
             {
                 carriedPackage = null;
             }
+        }
+
+        public void ApplyCarryReaction(Vector2 force)
+        {
+            body.AddForce(force, ForceMode2D.Force);
         }
 
         private LineRenderer CreateLine(string lineName, float width, Color startColor, Color endColor)

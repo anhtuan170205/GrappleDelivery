@@ -68,6 +68,14 @@ namespace GrappleDelivery.Runtime
                 case "Blocked Street":
                     color = new Color(0.18f, 0.19f, 0.22f);
                     break;
+                case "Spike Hazard":
+                    color = new Color(0.92f, 0.14f, 0.17f, 0.82f);
+                    sortingOrder = 3;
+                    break;
+                case "Fan Lift":
+                    color = new Color(0.28f, 0.82f, 0.95f, 0.42f);
+                    sortingOrder = 2;
+                    break;
             }
         }
 
