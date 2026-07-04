@@ -104,3 +104,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local source asset pack; curated runtime subset lives under Assets/Resources.
+/kenney_new-platformer-pack-1.1/
